@@ -13,7 +13,13 @@ add-overlays = $(foreach o,$1,$(foreach b,$2,$(eval $(basename $b)-$(basename $o
 # see DTB_TYPES from scripts/Makefile.dtbinst and install_dtbs from build.config.msm.common
 #
 
-ifeq ($(CONFIG_DADA_DTB),y)
+ifeq ($(CONFIG_HAOTIAN_DTB),y)
+# Xiaomi 15 Pro (haotian / O2): its board overlay and the SoC base trees it applies to.
+# The bootloader applies the overlay itself, so no combined trees are built.
+dtb-y += haotian-sm8750-overlay.dtbo \
+	sun.dtb sun-v2.dtb sun-tp.dtb sun-tp-v2.dtb \
+	sunp.dtb sunp-v2.dtb sunp-tp.dtb sunp-tp-v2.dtb
+else ifeq ($(CONFIG_DADA_DTB),y)
 # Xiaomi 15 (dada): its board overlay and the SoC base trees it applies to.
 # The bootloader applies the overlay itself, so no combined trees are built.
 dtb-y += dada-sm8750-overlay.dtbo \

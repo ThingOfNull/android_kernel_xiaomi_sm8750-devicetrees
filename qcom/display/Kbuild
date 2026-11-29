@@ -1,6 +1,7 @@
 ifneq ($(CONFIG_ARCH_QTI_VM), y)
 dtbo-$(CONFIG_ARCH_SUN) += display/sun-sde.dtbo \
 		display/dada-sde-display-mtp-overlay.dtbo \
+		display/haotian-sde-display-mtp-overlay.dtbo \
 		display/sun-sde-display-cdp-overlay.dtbo \
 		display/sun-sde-display-mtp-overlay.dtbo \
 		display/sun-sde-display-rumi-overlay.dtbo \

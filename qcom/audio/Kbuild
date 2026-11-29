@@ -24,6 +24,7 @@ dtbo-y += sun-audio.dtbo \
                 sun-audio-mtp-3.5mm.dtbo \
                 sun-audio-mtp-nfc.dtbo \
                 dada-audio.dtbo \
+                haotian-audio.dtbo \
                 sun-audio-mtp-qmp.dtbo \
                 sun-audio-qrd.dtbo \
                 sun-audio-hdk.dtbo \

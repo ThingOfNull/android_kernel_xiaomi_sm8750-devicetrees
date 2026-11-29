@@ -1,0 +1,74 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Xiaomi 15 Pro (haotian / O2) audio & haptics overlay:
+ * - Two Cirrus Logic CS35L43 smart amplifiers (0x40, 0x42) + WCD939x + LPASS (shared with dada)
+ * - Cirrus Logic CS40L26A haptic amplifier (0x43) on qupv3_hub_i2c0, matching stock OS3.0.309 DTBO
+ */
+
+#include "dada-audio.dtsi"
+
+&pm8550_gpios {
+	gpio2_dig_out {
+		cirrus_reset_default: cirrus_reset_default {
+			pins = "gpio1";
+			function = "normal";
+			power-source = <0>;
+			output-low;
+			input-disable;
+		};
+	};
+};
+
+&tlmm {
+	cirrus_irq_default {
+		cirrus_irq_default_2: cirrus_irq_default_2 {
+			mux {
+				pins = "gpio197";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio197";
+				drive-strength = <2>;
+				input-enable;
+			};
+		};
+	};
+};
+
+&qupv3_hub_i2c0 {
+	cs40l26_0: cs40l26@43 {
+		compatible = "cirrus,cs40l26a";
+		reg = <0x43>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <197 0x08>;
+		reset-gpios = <&pm8550_gpios 1 1>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&cirrus_reset_default &cirrus_irq_default_2>;
+		cirrus,dbc-enable;
+		cirrus,dbc-env-rel-coef = <0x7a1200>;
+		cirrus,dbc-fall-headroom = <0x6acfc0>;
+		cirrus,dbc-rise-headroom = <0x5b8d80>;
+		cirrus,dbc-tx-lvl-hold-off-ms = <50>;
+		cirrus,dbc-tx-lvl-thresh-fs = <900>;
+		cirrus,pm-active-timeout-ms = <200>;
+		cirrus,pm-stdby-timeout-ms = <500>;
+		cirrus,bst-ipk-microamp = <4000000>;
+		cirrus,vbbr-enable;
+		cirrus,vbbr-thld-uv = <656260>;
+		cirrus,vbbr-max-att-db = <4>;
+		cirrus,vbbr-atk-step = <1>;
+		cirrus,vbbr-atk-rate = <1>;
+		cirrus,vbbr-wait = <1>;
+		cirrus,vbbr-rel-rate = <2>;
+		cirrus,vpbr-enable;
+		cirrus,vpbr-thld-uv = <3114000>;
+		cirrus,vpbr-max-att-db = <9>;
+		cirrus,vpbr-atk-step = <1>;
+		cirrus,vpbr-atk-rate = <1>;
+		cirrus,vpbr-wait = <1>;
+		cirrus,vpbr-rel-rate = <2>;
+		cirrus,f0-default = <0x208000>;
+		status = "ok";
+	};
+};

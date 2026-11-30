@@ -81,6 +81,10 @@
  * - Haptics are driven by CS40L26A over I2C/TDM rather than SoundWire, so
  *   disable WSA/WSA2/SWR3/SWR-haptics and mark swr-haptics-unsupported.
  */
+&lpass_cdc {
+	qcom,num-macros = <3>;
+};
+
 &cdc_sep_mi2s_gpios_slave {
 	status = "ok";
 };
